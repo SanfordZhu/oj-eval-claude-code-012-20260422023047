@@ -149,7 +149,8 @@ private:
 	 *     like it = linked_hashmap.begin(); --it;
 	 *       or it = linked_hashmap.end(); ++end();
 	 */
-	class const_iterator;
+	public:
+		class const_iterator;
 	class iterator {
 	private:
 		linked_hashmap *owner = nullptr;
@@ -231,6 +232,7 @@ private:
 
         friend class linked_hashmap;
         friend class const_iterator;
+		class const_iterator;
 	};
 
 	class const_iterator {

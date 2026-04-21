@@ -27,12 +27,15 @@ template<
 	class Hash = std::hash<Key>,
 	class Equal = std::equal_to<Key>
 > class linked_hashmap {
+public:
+	// public alias appears before Node to be available
+	typedef pair<const Key, T> value_type;
 private:
     struct Node {
-        typename linked_hashmap::value_type data;
+        value_type data;
         Node *prev, *next;       // doubly linked list (insertion order)
         Node *hash_next;         // bucket chain
-        Node(const typename linked_hashmap::value_type &v)
+        Node(const value_type &v)
             : data(v), prev(nullptr), next(nullptr), hash_next(nullptr) {}
     };
 
@@ -138,13 +141,6 @@ private:
         capacity = 0;
     }
 
-public:
-	/**
-	 * the internal type of data.
-	 * it should have a default constructor, a copy constructor.
-	 * You can use sjtu::linked_hashmap as value_type by typedef.
-	 */
-	typedef pair<const Key, T> value_type;
 
 	/**
 	 * see BidirectionalIterator at CppReference for help.
